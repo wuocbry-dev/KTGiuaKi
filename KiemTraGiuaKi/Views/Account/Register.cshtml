@@ -1,0 +1,58 @@
+@model KiemTraGiuaKi.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<div class="auth-page">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-6 order-lg-2 d-none d-lg-block">
+            <div class="auth-visual">
+                <span class="page-kicker bg-white bg-opacity-25 text-white mb-3 align-self-start">✨ Tài khoản STUDENT</span>
+                <h1 class="fw-bold display-5 mb-3">Tạo tài khoản và bắt đầu đăng ký học phần.</h1>
+                <p class="fs-5 mb-0 opacity-75">Sau khi đăng ký, hệ thống tự gán role STUDENT để bạn có quyền enroll course.</p>
+            </div>
+        </div>
+        <div class="col-lg-6 order-lg-1">
+            <div class="card auth-card">
+                <div class="card-body p-4 p-lg-5">
+                    <span class="page-kicker mb-3">Bắt đầu 🚀</span>
+                    <h2 class="fw-bold mb-2">Đăng ký tài khoản</h2>
+                    <p class="text-muted mb-4">Điền thông tin bên dưới để tạo tài khoản sinh viên.</p>
+                    <form asp-action="Register" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <div class="mb-3">
+                            <label asp-for="UserName" class="form-label">Username</label>
+                            <input asp-for="UserName" class="form-control" placeholder="Ví dụ: hikari" />
+                            <span asp-validation-for="UserName" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label">Mật khẩu</label>
+                            <input asp-for="Password" class="form-control" placeholder="Tối thiểu 6 ký tự" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                        <div class="mb-4">
+                            <label asp-for="ConfirmPassword" class="form-label">Xác nhận mật khẩu</label>
+                            <input asp-for="ConfirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Tạo tài khoản</button>
+                    </form>
+                    <div class="mt-4 text-center">
+                        <span class="text-muted">Đã có tài khoản?</span>
+                        <a asp-action="Login" class="fw-bold">Đăng nhập</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,93 @@
+@model IEnumerable<Enrollment>
+@{
+    ViewData["Title"] = "My Courses";
+    var totalCredits = Model.Sum(e => e.Course?.Credits ?? 0);
+    string CourseImage(Course? course)
+    {
+        if (course == null) return "/images/course-placeholder.svg";
+        if (!string.IsNullOrWhiteSpace(course.Image) && !course.Image.Contains("course-placeholder"))
+        {
+            return course.Image;
+        }
+        var imageIndex = ((course.Id - 1) % 7) + 1;
+        return $"/images/courses/course-{imageIndex}.svg";
+    }
+}
+
+<div class="glass-card p-4 p-lg-5 mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="page-kicker mb-2">🎒 My Courses</span>
+            <h1 class="section-heading fw-bold mb-1">Học phần đã đăng ký</h1>
+            <p class="text-muted mb-0">Theo dõi danh sách học phần của bạn và hủy đăng ký khi cần.</p>
+        </div>
+        <div class="col-lg-4">
+            <div class="row g-2">
+                <div class="col-6">
+                    <div class="stat-pill text-dark bg-white border">
+                        <div class="fs-3 fw-bold">@Model.Count()</div>
+                        <div class="small text-muted">Học phần</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="stat-pill text-dark bg-white border">
+                        <div class="fs-3 fw-bold">@totalCredits</div>
+                        <div class="small text-muted">Tín chỉ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <img src="/images/course-placeholder.svg" alt="Chưa đăng ký học phần" />
+        <h4 class="fw-bold">Bạn chưa đăng ký học phần nào</h4>
+        <p class="text-muted mb-3">Hãy quay lại trang chủ để chọn học phần phù hợp.</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Đăng ký ngay</a>
+    </div>
+}
+else
+{
+    <div class="d-flex justify-content-end mb-3">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Đăng ký thêm</a>
+    </div>
+    <div class="row g-4">
+        @foreach (var enrollment in Model)
+        {
+            var course = enrollment.Course;
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card h-100 course-card">
+                    <div class="course-img-wrap">
+                        <img src="@CourseImage(course)" class="course-img" alt="@course?.Name" />
+                        <span class="credit-chip">@course?.Credits tín chỉ</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="category-badge align-self-start mb-3">● @(course?.Category?.Name ?? "Chưa phân loại")</span>
+                        <h5 class="card-title fw-bold fs-4 mb-3">@course?.Name</h5>
+                        <div class="meta-row mb-2">
+                            <span class="meta-icon">👨‍🏫</span>
+                            <div>
+                                <div class="small text-muted">Giảng viên</div>
+                                <div class="fw-semibold">@course?.Lecturer</div>
+                            </div>
+                        </div>
+                        <div class="meta-row mb-4">
+                            <span class="meta-icon">🗓</span>
+                            <div>
+                                <div class="small text-muted">Ngày đăng ký</div>
+                                <div class="fw-semibold">@enrollment.EnrollDate.ToString("dd/MM/yyyy HH:mm")</div>
+                            </div>
+                        </div>
+                        <form asp-action="Cancel" asp-route-id="@enrollment.Id" method="post" class="mt-auto">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-outline-danger w-100" onclick="return confirm('Bạn có chắc muốn hủy đăng ký học phần này?')">Hủy đăng ký</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

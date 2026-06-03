@@ -1,0 +1,65 @@
+﻿@model CourseFormViewModel
+@{
+    var previewImage = string.IsNullOrWhiteSpace(Model.Image) || Model.Image.Contains("course-placeholder")
+        ? "/images/courses/course-1.svg"
+        : Model.Image;
+}
+
+<div class="card">
+    <div class="card-body p-4 p-lg-5">
+        <form method="post">
+            @Html.AntiForgeryToken()
+            <input asp-for="Id" type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="form-preview sticky-lg-top" style="top: 110px;">
+                        <img id="imagePreview" src="@previewImage" alt="Xem trước hình ảnh" />
+                        <div class="p-3">
+                            <div class="fw-bold">Xem trước hình ảnh</div>
+                            <div class="small text-muted">Dán URL ảnh hoặc dùng đường dẫn trong wwwroot/images.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label asp-for="Name" class="form-label">Tên học phần</label>
+                            <input asp-for="Name" class="form-control" placeholder="Ví dụ: ASP.NET Core MVC" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Credits" class="form-label">Số tín chỉ</label>
+                            <input asp-for="Credits" class="form-control" placeholder="3" />
+                            <span asp-validation-for="Credits" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Lecturer" class="form-label">Giảng viên</label>
+                            <input asp-for="Lecturer" class="form-control" placeholder="Nguyễn Văn A" />
+                            <span asp-validation-for="Lecturer" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CategoryId" class="form-label">Danh mục</label>
+                            <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+                                <option value="0">-- Chọn danh mục --</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Image" class="form-label">Hình ảnh</label>
+                            <input asp-for="Image" id="Image" class="form-control" placeholder="/images/courses/course-1.svg hoặc URL hình ảnh" />
+                            <span asp-validation-for="Image" class="text-danger"></span>
+                            <div class="form-text">Gợi ý: /images/courses/course-1.svg đến /images/courses/course-7.svg</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2 flex-wrap">
+                        <button type="submit" class="btn btn-primary">Lưu học phần</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+﻿// Preview ảnh khi ADMIN nhập đường dẫn hình học phần
+(() => {
+  const input = document.getElementById('Image');
+  const preview = document.getElementById('imagePreview');
+  if (!input || !preview) return;
+
+  const fallback = 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop';
+  const updatePreview = () => {
+    const value = input.value.trim();
+    preview.src = value || fallback;
+  };
+
+  input.addEventListener('input', updatePreview);
+  preview.addEventListener('error', () => {
+    preview.src = fallback;
+  });
+})();

@@ -1,0 +1,41 @@
+@model Course
+@{
+    ViewData["Title"] = "Xóa học phần";
+    var imageUrls = new[] 
+    {
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=800&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=800&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop"
+    };
+    var previewImage = string.IsNullOrWhiteSpace(Model.Image) || Model.Image.Contains("course-placeholder")
+        ? imageUrls[(Model.Id - 1) % imageUrls.Length]
+        : Model.Image;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0">
+            <img src="@previewImage" class="course-img" alt="@Model.Name" />
+            <div class="card-body p-4 p-lg-5">
+                <span class="page-kicker mb-3 bg-danger bg-opacity-10 text-danger">⚠️ Xác nhận xóa</span>
+                <h1 class="fw-bold text-danger mb-3">Xóa học phần</h1>
+                <p class="text-muted">Bạn có chắc muốn xóa học phần này không? Thao tác này sẽ xóa dữ liệu học phần khỏi hệ thống.</p>
+                <div class="alert alert-warning rounded-4 border-0">
+                    <strong>@Model.Name</strong><br />
+                    Số tín chỉ: @Model.Credits<br />
+                    Giảng viên: @Model.Lecturer<br />
+                    Danh mục: @Model.Category?.Name
+                </div>
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2 flex-wrap">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Xóa học phần</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

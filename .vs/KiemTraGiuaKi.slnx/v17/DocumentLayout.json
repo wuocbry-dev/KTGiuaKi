@@ -1,0 +1,143 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|d:\\githup-wuocbry-dev\\kiemtragiuaki\\kiemtragiuaki\\huong_dan_chay.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|solutionrelative:kiemtragiuaki\\huong_dan_chay.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|d:\\githup-wuocbry-dev\\kiemtragiuaki\\kiemtragiuaki\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|solutionrelative:kiemtragiuaki\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|d:\\githup-wuocbry-dev\\kiemtragiuaki\\kiemtragiuaki\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|solutionrelative:kiemtragiuaki\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|d:\\githup-wuocbry-dev\\kiemtragiuaki\\kiemtragiuaki\\views\\admincourses\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|solutionrelative:kiemtragiuaki\\views\\admincourses\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|d:\\githup-wuocbry-dev\\kiemtragiuaki\\kiemtragiuaki\\views\\admincourses\\_courseform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|solutionrelative:kiemtragiuaki\\views\\admincourses\\_courseform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|d:\\githup-wuocbry-dev\\kiemtragiuaki\\kiemtragiuaki\\views\\admincourses\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|solutionrelative:kiemtragiuaki\\views\\admincourses\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|d:\\githup-wuocbry-dev\\kiemtragiuaki\\kiemtragiuaki\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4687529C-583E-1041-B04B-262F5BBAB534}|KiemTraGiuaKi\\KiemTraGiuaKi.csproj|solutionrelative:kiemtragiuaki\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "site.js",
+              "DocumentMoniker": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "KiemTraGiuaKi\\wwwroot\\js\\site.js",
+              "ToolTip": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "KiemTraGiuaKi\\wwwroot\\js\\site.js",
+              "ViewState": "AgIAAAUAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-06-03T07:00:49.503Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\Views\\AdminCourses\\Delete.cshtml",
+              "RelativeDocumentMoniker": "KiemTraGiuaKi\\Views\\AdminCourses\\Delete.cshtml",
+              "ToolTip": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\Views\\AdminCourses\\Delete.cshtml",
+              "RelativeToolTip": "KiemTraGiuaKi\\Views\\AdminCourses\\Delete.cshtml",
+              "ViewState": "AgIAAAsAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-03T07:00:42.676Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_CourseForm.cshtml",
+              "DocumentMoniker": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\Views\\AdminCourses\\_CourseForm.cshtml",
+              "RelativeDocumentMoniker": "KiemTraGiuaKi\\Views\\AdminCourses\\_CourseForm.cshtml",
+              "ToolTip": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\Views\\AdminCourses\\_CourseForm.cshtml",
+              "RelativeToolTip": "KiemTraGiuaKi\\Views\\AdminCourses\\_CourseForm.cshtml",
+              "ViewState": "AgIAAAIAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-03T07:00:42.564Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\Views\\AdminCourses\\Index.cshtml",
+              "RelativeDocumentMoniker": "KiemTraGiuaKi\\Views\\AdminCourses\\Index.cshtml",
+              "ToolTip": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\Views\\AdminCourses\\Index.cshtml",
+              "RelativeToolTip": "KiemTraGiuaKi\\Views\\AdminCourses\\Index.cshtml",
+              "ViewState": "AgIAABQAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-03T07:00:42.429Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "KiemTraGiuaKi\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "KiemTraGiuaKi\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAABYAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-03T07:00:41.803Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "HUONG_DAN_CHAY.txt",
+              "DocumentMoniker": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\HUONG_DAN_CHAY.txt",
+              "RelativeDocumentMoniker": "KiemTraGiuaKi\\HUONG_DAN_CHAY.txt",
+              "ToolTip": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\HUONG_DAN_CHAY.txt",
+              "RelativeToolTip": "KiemTraGiuaKi\\HUONG_DAN_CHAY.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-06-03T06:46:45.686Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\appsettings.json",
+              "RelativeDocumentMoniker": "KiemTraGiuaKi\\appsettings.json",
+              "ToolTip": "D:\\GitHup-wuocbry-dev\\KiemTraGiuaKi\\KiemTraGiuaKi\\appsettings.json",
+              "RelativeToolTip": "KiemTraGiuaKi\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-03T06:42:22.853Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+@model IEnumerable<Course>
+@{
+    ViewData["Title"] = "Quản lý học phần";
+    string CourseImage(Course course)
+    {
+        if (!string.IsNullOrWhiteSpace(course.Image) && !course.Image.Contains("course-placeholder"))
+        {
+            return course.Image;
+        }
+        // Default external images from Unsplash
+        var imageUrls = new[] 
+        {
+            "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop",
+            "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=800&h=600&fit=crop",
+            "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=600&fit=crop",
+            "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop",
+            "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=800&h=600&fit=crop",
+            "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=600&fit=crop",
+            "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop"
+        };
+        var imageIndex = (course.Id - 1) % imageUrls.Length;
+        return imageUrls[imageIndex];
+    }
+}
+
+<div class="glass-card p-4 p-lg-5 mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <span class="page-kicker mb-2">🛠 ADMIN PANEL</span>
+            <h1 class="section-heading fw-bold mb-1">Quản lý học phần</h1>
+            <p class="text-muted mb-0">Thêm, sửa, xóa học phần và kiểm tra hình ảnh hiển thị.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">+ Thêm học phần</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <img src="/images/course-placeholder.svg" alt="Chưa có học phần" />
+        <h4 class="fw-bold">Chưa có học phần</h4>
+        <p class="text-muted">Hãy thêm học phần đầu tiên để hiển thị trên trang chủ.</p>
+        <a asp-action="Create" class="btn btn-primary">Thêm học phần</a>
+    </div>
+}
+else
+{
+    <div class="table-responsive table-shell">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Hình ảnh</th>
+                    <th>Tên học phần</th>
+                    <th>Số tín chỉ</th>
+                    <th>Giảng viên</th>
+                    <th>Danh mục</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var course in Model)
+                {
+                    <tr>
+                        <td><img src="@CourseImage(course)" class="admin-course-img" alt="@course.Name" /></td>
+                        <td>
+                            <div class="fw-bold">@course.Name</div>
+                            <div class="small text-muted">ID: @course.Id</div>
+                        </td>
+                        <td><span class="badge rounded-pill text-bg-primary px-3 py-2">@course.Credits tín chỉ</span></td>
+                        <td>@course.Lecturer</td>
+                        <td><span class="category-badge">● @(course.Category?.Name ?? "Chưa phân loại")</span></td>
+                        <td class="text-end">
+                            <div class="d-flex justify-content-end gap-2 flex-wrap">
+                                <a asp-action="Edit" asp-route-id="@course.Id" class="btn btn-sm btn-warning">Sửa</a>
+                                <a asp-action="Delete" asp-route-id="@course.Id" class="btn btn-sm btn-danger">Xóa</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

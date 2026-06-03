@@ -1,0 +1,148 @@
+﻿@model KiemTraGiuaKi.ViewModels.CourseListViewModel
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@{
+    ViewData["Title"] = "Danh sách học phần";
+    string CourseImage(Course course)
+    {
+        if (!string.IsNullOrWhiteSpace(course.Image) && !course.Image.Contains("course-placeholder"))
+        {
+            return course.Image;
+        }
+        var imageIndex = ((course.Id - 1) % 7) + 1;
+        return $"/images/courses/course-{imageIndex}.svg";
+    }
+}
+
+<section class="hero-section mb-5">
+    <div class="hero-content">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="page-kicker bg-white bg-opacity-25 text-white mb-3">🎓 Đăng ký học phần online</span>
+                <h1 class="hero-title fw-bold mb-3">Chọn học phần nhanh, rõ ràng và dễ quản lý.</h1>
+                <p class="hero-text fs-5 mb-4">Sinh viên có thể tìm kiếm, đăng ký học phần và theo dõi danh sách đã đăng ký. Admin quản lý học phần bằng giao diện trực quan.</p>
+                <div class="row g-3 mb-2">
+                    <div class="col-6 col-md-4">
+                        <div class="stat-pill">
+                            <div class="fs-3 fw-bold">@Model.Courses.Count()</div>
+                            <div class="small opacity-75">Học phần/trang</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="stat-pill">
+                            <div class="fs-3 fw-bold">5</div>
+                            <div class="small opacity-75">Mỗi trang</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="stat-pill">
+                            <div class="fs-3 fw-bold">24/7</div>
+                            <div class="small opacity-75">Truy cập</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <form asp-controller="Home" asp-action="Index" method="get" class="hero-search">
+                    <label class="form-label text-dark ms-2 mb-1">Tìm học phần</label>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <input name="search" value="@Model.Search" class="form-control" placeholder="Nhập tên học phần..." />
+                        <button class="btn btn-primary px-4" type="submit">Tìm</button>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.Search))
+                    {
+                        <div class="mt-2 ms-2">
+                            <a asp-controller="Home" asp-action="Index" class="small fw-semibold">Xóa bộ lọc tìm kiếm</a>
+                        </div>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+    <div>
+        <span class="page-kicker mb-2">📚 Danh sách học phần</span>
+        <h2 class="section-heading fw-bold mb-1">Khám phá học phần phù hợp</h2>
+        <p class="text-muted mb-0">Hiển thị tên học phần, số tín chỉ, giảng viên và hình ảnh minh họa.</p>
+    </div>
+    @if (User.IsInRole("ADMIN"))
+    {
+        <a asp-controller="AdminCourses" asp-action="Create" class="btn btn-primary">+ Thêm học phần</a>
+    }
+</div>
+
+@if (!Model.Courses.Any())
+{
+    <div class="empty-state">
+        <img src="/images/course-placeholder.svg" alt="Không có dữ liệu" />
+        <h4 class="fw-bold">Không tìm thấy học phần</h4>
+        <p class="text-muted mb-3">Thử nhập từ khóa khác hoặc xóa bộ lọc tìm kiếm.</p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Xem tất cả</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var course in Model.Courses)
+        {
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="card h-100 course-card">
+                    <div class="course-img-wrap">
+                        <img src="@CourseImage(course)" class="course-img" alt="@course.Name" />
+                        <span class="credit-chip">@course.Credits tín chỉ</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <span class="category-badge align-self-start mb-3">● @(course.Category?.Name ?? "Chưa phân loại")</span>
+                        <h5 class="card-title fw-bold fs-4 mb-3">@course.Name</h5>
+                        <div class="meta-row mb-3">
+                            <span class="meta-icon">👨‍🏫</span>
+                            <div>
+                                <div class="small text-muted">Giảng viên</div>
+                                <div class="fw-semibold">@course.Lecturer</div>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-2">
+                            @if (User.IsInRole("STUDENT"))
+                            {
+                                <form asp-controller="Enroll" asp-action="Course" asp-route-courseId="@course.Id" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-success w-100">Đăng ký học phần</button>
+                                </form>
+                            }
+                            else if (!SignInManager.IsSignedIn(User))
+                            {
+                                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary w-100">Đăng nhập để đăng ký</a>
+                            }
+                            else if (User.IsInRole("ADMIN"))
+                            {
+                                <a asp-controller="AdminCourses" asp-action="Edit" asp-route-id="@course.Id" class="btn btn-outline-primary w-100">Chỉnh sửa học phần</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="mt-5" aria-label="Phân trang học phần">
+        <ul class="pagination justify-content-center flex-wrap gap-1">
+            <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                <a class="page-link" asp-controller="Home" asp-action="Index" asp-route-search="@Model.Search" asp-route-page="@(Model.PageIndex - 1)">‹ Trước</a>
+            </li>
+            @for (var i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                    <a class="page-link" asp-controller="Home" asp-action="Index" asp-route-search="@Model.Search" asp-route-page="@i">@i</a>
+                </li>
+            }
+            <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                <a class="page-link" asp-controller="Home" asp-action="Index" asp-route-search="@Model.Search" asp-route-page="@(Model.PageIndex + 1)">Sau ›</a>
+            </li>
+        </ul>
+    </nav>
+}

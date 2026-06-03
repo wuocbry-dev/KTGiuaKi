@@ -1,0 +1,16 @@
+@model CourseFormViewModel
+@{
+    ViewData["Title"] = "Thêm học phần";
+}
+
+<div class="glass-card p-4 p-lg-5 mb-4">
+    <span class="page-kicker mb-2">➕ COURSE</span>
+    <h1 class="section-heading fw-bold mb-1">Thêm học phần</h1>
+    <p class="text-muted mb-0">Nhập thông tin học phần mới để hiển thị trên trang chủ.</p>
+</div>
+
+<partial name="_CourseForm" model="Model" />
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
